@@ -1,0 +1,32 @@
+{
+  "option_groups": [
+    {
+      "id": "spice",
+      "name": "辛さ",
+      "min": 1,
+      "max": 1,
+      "options": [{ "name": "甘口" }, { "name": "中辛" }, { "name": "辛口" }]
+    },
+    {
+      "id": "rice",
+      "name": "ライス",
+      "min": 1,
+      "max": 1,
+      "options": [{ "name": "普通" }, { "name": "大盛り", "price": 100 }, { "name": "少なめ" }]
+    },
+    {
+      "id": "topping",
+      "name": "トッピング",
+      "max": 5,
+      "options": [{ "name": "チーズ", "price": 150 }, { "name": "ゆで卵", "price": 100 }]
+    }
+  ],
+  "menus": [
+    { "id": 101, "name": "チキンカレー", "price_with_tax": 900, "category": "カレー", "icon": "🍛", "options": ["spice", "rice", "topping"] },
+    { "id": 102, "name": "キーマカレー", "price_with_tax": 950, "category": "カレー", "icon": "🍛", "options": ["spice", "rice", "topping"] },
+    { "id": 103, "name": "野菜カレー", "price_with_tax": 900, "category": "カレー", "icon": "🥦", "options": ["spice", "rice", "topping"] },
+    { "id": 201, "name": "サラダ", "price_with_tax": 300, "category": "サイド", "icon": "🥗" },
+    { "id": 301, "name": "ラッシー", "price_with_tax": 400, "category": "ドリンク", "icon": "🥛" },
+    { "id": 302, "name": "チャイ", "price_with_tax": 400, "category": "ドリンク", "icon": "🍵" }
+  ]
+}
