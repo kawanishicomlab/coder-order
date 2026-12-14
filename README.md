@@ -81,3 +81,7 @@ fine-grained トークン 1 つに、店舗が増えるたびにそのリポジ�
 | `GET` | `/api/admin/stores` | 店舗一覧 |
 | `PUT` | `/api/admin/stores/<slug>` | 店舗の作成・更新。`{ name, password, menuSource }` |
 | `PUT` | `/api/admin/stores/<slug>/menu` | データセットの JSON を直接取り込む |
+
+## ライセンス
+
+[AGPL-3.0](LICENSE)
