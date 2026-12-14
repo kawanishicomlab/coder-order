@@ -15,8 +15,7 @@
 		{
 			"binding": "DB",
 			"database_name": "coder-order",
-			// デプロイ前に `wrangler d1 create coder-order` で発行された ID に置き換える
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "43f0d2cc-b933-4e95-a762-c727c80c07a3",
 			"migrations_dir": "migrations"
 		}
 	],
