@@ -137,11 +137,11 @@ function MenuTab({
                     {i.icon}
                   </span>
                   <div className="item-body">
-                    <span className="code">{i.code}</span>
                     <b>{i.name}</b>
                     {i.description && <small>{i.description}</small>}
-                    <span className="price">
-                      {yen(i.price)}
+                    <span className="item-meta">
+                      <span className="price">{yen(i.price)}</span>
+                      <span className="code">{i.code}</span>
                       {!i.soldOut && i.stock !== null && i.stock <= 5 && <span className="tag need few">残り{i.stock}</span>}
                     </span>
                   </div>
