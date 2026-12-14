@@ -1,2 +1,4 @@
 ADMIN_TOKEN=
 SESSION_SECRET=
+# 任意。非公開リポジトリのメニューを同期する場合だけ
+# GITHUB_TOKEN=

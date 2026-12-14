@@ -1,6 +1,6 @@
 import { applyD1Migrations, env, reset, SELF } from 'cloudflare:test'
-import { beforeEach, describe, expect, it } from 'vitest'
-import { menuSourceUrl } from '../worker/dataset.ts'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { fetchDataset, menuSourceUrl } from '../worker/dataset.ts'
 
 const testEnv = env as unknown as Env & { TEST_MIGRATIONS: Parameters<typeof applyD1Migrations>[1] }
 
@@ -147,6 +147,24 @@ describe('データセット', () => {
     expect(menuSourceUrl('https://example.com/menu.json')).toBe('https://example.com/menu.json')
     expect(menuSourceUrl('http://example.com/menu.json')).toBeNull()
     expect(menuSourceUrl('github:me')).toBeNull()
+  })
+
+  it('GITHUB_TOKEN があれば github: の取得元にだけ付けて送る（非公開リポジトリ用）', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json(curryMenu))
+    const sentAuth = () => new Headers(fetchSpy.mock.lastCall![1]!.headers).get('authorization')
+    try {
+      expect(await fetchDataset('github:me/private/stores/curry/menu.json', 'dummy')).toHaveProperty('items')
+      expect(fetchSpy.mock.lastCall![0]).toBe('https://raw.githubusercontent.com/me/private/HEAD/stores/curry/menu.json')
+      expect(sentAuth()).toBe('Bearer dummy')
+
+      await fetchDataset('github:me/public/menu.json')
+      expect(sentAuth()).toBeNull()
+      // 他のサーバーにトークンを渡さない
+      await fetchDataset('https://example.com/menu.json', 'dummy')
+      expect(sentAuth()).toBeNull()
+    } finally {
+      fetchSpy.mockRestore()
+    }
   })
 })
 

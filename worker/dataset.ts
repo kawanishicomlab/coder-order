@@ -100,10 +100,13 @@ export function menuSourceUrl(source: string): string | null {
   }
 }
 
-export async function fetchDataset(source: string): Promise<Dataset | { error: string }> {
+// githubToken は非公開リポジトリ用。GitHub 以外の取得元には送らない
+export async function fetchDataset(source: string, githubToken?: string): Promise<Dataset | { error: string }> {
   const url = menuSourceUrl(source)
   if (!url) return { error: 'メニューの取得元の形式が正しくありません' }
-  const res = await fetch(url, { headers: { accept: 'application/json' } }).catch(() => null)
+  const headers: Record<string, string> = { accept: 'application/json' }
+  if (githubToken && source.startsWith('github:')) headers.authorization = `Bearer ${githubToken}`
+  const res = await fetch(url, { headers }).catch(() => null)
   if (!res?.ok) return { error: `メニューデータを取得できませんでした（${res?.status ?? '接続失敗'}）` }
   const raw = await res.json().catch(() => null)
   if (raw === null) return { error: 'メニューデータが JSON として読めません' }

@@ -62,11 +62,15 @@
 
 | 書き方 | 意味 |
 | --- | --- |
-| `github:owner/repo/menu.json` | GitHub の公開リポジトリの既定ブランチにあるファイル |
+| `github:owner/repo/menu.json` | GitHub リポジトリの既定ブランチにあるファイル |
 | `github:owner/repo/stores/shibuya/menu.json@v3` | パスとブランチ・タグを指定 |
 | `https://example.com/menu.json` | 任意の https の URL |
 
-非公開リポジトリからの取得は未対応。その場合は `PUT /api/admin/stores/<slug>/menu` に JSON を直接送る
+非公開リポジトリから取得するには、そのリポジトリの Contents を読める GitHub のトークン
+（fine-grained なら対象リポジトリだけに絞った Contents: Read-only）を secret `GITHUB_TOKEN` に設定する。
+トークンは `github:` の取得元にだけ送られ、`https://` の取得元には送られない。
+
+トークンを使わない場合は `PUT /api/admin/stores/<slug>/menu` に JSON を直接送る
 （`scripts/setup-store.mjs --menu`）。
 
 ## 同期の動き

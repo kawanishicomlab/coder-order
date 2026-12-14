@@ -52,10 +52,25 @@ pnpm exec wrangler d1 create coder-order      # 出力された database_id を 
 pnpm exec wrangler d1 migrations apply DB --remote
 pnpm exec wrangler secret put ADMIN_TOKEN     # 店舗を登録する運営者用。長いランダムな値にする
 pnpm exec wrangler secret put SESSION_SECRET  # スタッフのログイン cookie の署名用
+pnpm exec wrangler secret put GITHUB_TOKEN    # 任意。非公開リポジトリのメニューを同期する場合だけ
 pnpm run deploy
 ```
 
 店舗の登録は開発時と同じスクリプトに `--url https://<デプロイ先>` を付けて行う。
+
+## 店舗の情報を置く場所
+
+このリポジトリには店舗に依存しないコードとサンプルだけを置く。実店舗の情報は店舗ごとのメニューリポジトリ
+（非公開でよい）にまとめ、`menu.json` のほか、卓数や運用上のメモなどその店舗だけの情報もそこに置く。
+
+```sh
+ADMIN_TOKEN=... STORE_PASSWORD=... pnpm store:setup <slug> --name "<店名>" \
+  --source github:<owner>/<店舗のリポジトリ>/menu.json --tables <卓数> --url https://<デプロイ先>
+```
+
+非公開のリポジトリから同期するには `GITHUB_TOKEN` が必要（[docs/dataset.md](docs/dataset.md)）。
+fine-grained トークン 1 つに、店舗が増えるたびにそのリポジトリを追加していけばよい。
+`ADMIN_TOKEN`・`SESSION_SECRET`・`GITHUB_TOKEN`・店舗のパスワードはどのリポジトリにも置かない。
 
 ## 管理 API
 

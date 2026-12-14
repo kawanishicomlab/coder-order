@@ -3,7 +3,8 @@ import { getSignedCookie, setSignedCookie } from 'hono/cookie'
 import { fetchDataset, importDataset, menuSourceUrl, parseDataset } from './dataset.ts'
 export { KitchenHub } from './hub.ts'
 
-type App = { Bindings: Env }
+// GITHUB_TOKEN は非公開リポジトリのメニューを同期するときだけ設定する secret
+type App = { Bindings: Env & { GITHUB_TOKEN?: string } }
 type Store = {
   id: number
   slug: string
@@ -308,7 +309,7 @@ staff.get('/menu', async (c) => c.json({ categories: await loadMenu(c.env.DB, c.
 staff.post('/menu/sync', async (c) => {
   const store = c.get('store')
   if (!store.menu_source) return c.json({ error: 'メニューの取得元が設定されていません' }, 400)
-  const data = await fetchDataset(store.menu_source)
+  const data = await fetchDataset(store.menu_source, c.env.GITHUB_TOKEN)
   if ('error' in data) return c.json({ error: data.error }, 400)
   return c.json(await importDataset(c.env.DB, store.id, data))
 })
